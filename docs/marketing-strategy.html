@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EnchanDress — Customer Growth &amp; Local Marketing Strategy</title>
+    <style>
+      @page {
+        size: letter;
+        margin: 0.48in 0.56in;
+      }
+
+      :root {
+        --plum-deep: #2f1833;
+        --plum-primary: #6d3f70;
+        --plum-soft: #f5eff7;
+        --forest-deep: #1e462e;
+        --forest-green: #2d6443;
+        --forest-soft: #eef5f0;
+        --gold-accent: #c59b43;
+        --ink: #241928;
+        --ink-soft: #534658;
+        --border: #dfd6e5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        color: var(--ink);
+        font-size: 10pt;
+        line-height: 1.48;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      /* Header Banner */
+      .doc-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 16px 20px;
+        border: 1.5px solid var(--border);
+        border-top: 5px solid var(--plum-primary);
+        border-bottom: 3px solid var(--gold-accent);
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ffffff 0%, #faf6fc 100%);
+        margin-bottom: 18px;
+      }
+
+      .doc-logo {
+        width: 175px;
+        height: auto;
+        flex-shrink: 0;
+      }
+
+      .doc-title-block h1 {
+        margin: 0 0 4px;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 17.5pt;
+        color: var(--plum-deep);
+        line-height: 1.15;
+      }
+
+      .doc-subtitle {
+        margin: 0;
+        font-size: 9.5pt;
+        font-weight: 600;
+        color: var(--forest-deep);
+      }
+
+      .doc-meta {
+        margin: 6px 0 0;
+        font-size: 8.5pt;
+        color: var(--ink-soft);
+      }
+
+      /* Headings */
+      h2 {
+        margin: 18px 0 8px;
+        padding-bottom: 5px;
+        border-bottom: 2px solid var(--plum-primary);
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 13pt;
+        color: var(--plum-deep);
+      }
+
+      h3 {
+        margin: 12px 0 4px;
+        font-size: 10.5pt;
+        color: var(--forest-deep);
+      }
+
+      p {
+        margin: 0 0 8px;
+      }
+
+      ul, ol {
+        margin: 4px 0 10px;
+        padding-left: 18px;
+      }
+
+      li {
+        margin-bottom: 4px;
+      }
+
+      .kicker {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--forest-soft);
+        border: 1px solid #c3dacb;
+        color: var(--forest-deep);
+        font-size: 7.5pt;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      /* Two-column cards */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 10px 0 12px;
+      }
+
+      .box {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 11px 13px;
+        background: #ffffff;
+      }
+
+      .box-plum {
+        background: var(--plum-soft);
+        border-left: 4px solid var(--plum-primary);
+      }
+
+      .box-green {
+        background: var(--forest-soft);
+        border-left: 4px solid var(--forest-green);
+      }
+
+      .box h4 {
+        margin: 0 0 5px;
+        font-size: 9.8pt;
+        color: var(--plum-deep);
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 9px;
+        margin: 10px 0 14px;
+      }
+
+      .stat-card {
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--plum-primary);
+        border-radius: 7px;
+        padding: 8px 10px;
+        background: #ffffff;
+      }
+
+      .stat-card:nth-child(even) {
+        border-top-color: var(--forest-green);
+      }
+
+      .stat-num {
+        display: block;
+        font-size: 13pt;
+        font-weight: 800;
+        color: var(--plum-deep);
+        line-height: 1.15;
+      }
+
+      .stat-label {
+        display: block;
+        font-size: 8pt;
+        color: var(--ink-soft);
+        margin-top: 2px;
+      }
+
+      .cite {
+        font-size: 8pt;
+        font-weight: 700;
+        color: var(--plum-primary);
+      }
+
+      .evidence-note {
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--gold-accent);
+        background: #fcfaf4;
+        border-radius: 7px;
+        padding: 9px 12px;
+        margin: 8px 0 12px;
+        font-size: 9.2pt;
+      }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0 12px;
+        font-size: 8.9pt;
+      }
+
+      th, td {
+        border: 1px solid var(--border);
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      thead th {
+        background: var(--plum-deep);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 8.4pt;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      tbody tr:nth-child(even) td {
+        background: #faf8fb;
+      }
+
+      .source-list {
+        padding-left: 18px;
+        font-size: 8.1pt;
+        line-height: 1.34;
+      }
+
+      .source-list li {
+        margin-bottom: 4.5px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .source-url {
+        color: var(--forest-deep);
+        word-break: break-all;
+        font-family: Consolas, monospace;
+        font-size: 7.6pt;
+      }
+
+      .doc-footer-note {
+        margin-top: 14px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        font-size: 8pt;
+        color: var(--ink-soft);
+        display: flex;
+        justify-content: space-between;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE 1: COVER / EXECUTIVE SUMMARY & BASELINE AUDIT -->
+    <header class="doc-header avoid-break">
+      <img src="../public/images/enchandress-logo.png" alt="EnchanDress Logo" class="doc-logo" />
+      <div class="doc-title-block">
+        <span class="kicker">Growth &amp; Local Marketing Plan</span>
+        <h1>Customer Acquisition Strategy for EnchanDress</h1>
+        <p class="doc-subtitle">50 Brookwood Ave, Carlisle, PA 17015 · (223) 533-6140 · enchandress626@gmail.com</p>
+        <p class="doc-meta">Prepared December 1, 2026 · Grounded in Public Store Audit, Carlisle Market Context &amp; Published Retail Research</p>
+      </div>
+    </header>
+
+    <h2>Executive Summary &amp; Current Baseline Audit</h2>
+    <p>
+      EnchanDress already holds strong brick-and-mortar advantages: over <strong>500 brand-new dresses in stock</strong> for immediate try-on, a memorable purple-floral boutique interior built for photos, organic Facebook Reels reaching <strong>1,800–2,200 views</strong>, and active partnerships with neighboring beauty providers <span class="cite">[7]</span>. However, customer discovery is constrained by avoidable digital friction—most notably an unlinked website on Facebook, only <strong>2 public reviews</strong>, and heavy reliance on Facebook while teen prom and homecoming shoppers predominantly browse TikTok and Instagram <span class="cite">[2][3][7]</span>.
+    </p>
+
+    <div class="stat-row avoid-break">
+      <div class="stat-card">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">All-new dresses in stock for same-day take-home [7]</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">354</span>
+        <span class="stat-label">Current Facebook followers &amp; 2 reviews ("Not yet rated") [7]</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">47%</span>
+        <span class="stat-label">Consumers who skip businesses with &lt;20 reviews [2]</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">63% / 61%</span>
+        <span class="stat-label">U.S. teens using TikTok &amp; Instagram vs. low Facebook use [3]</span>
+      </div>
+    </div>
+
+    <div class="grid-2 avoid-break">
+      <div class="box box-green">
+        <h4>Observed Storefront Strengths [7]</h4>
+        <ul>
+          <li><strong>Instant Inventory Advantage:</strong> Over 500 new dresses in stock eliminates risky online shipping delays for prom, homecoming, bridesmaids, galas, and banquets.</li>
+          <li><strong>Built-In Photo Backdrop:</strong> Purple accent walls and white floral garlands turn every try-on into shareable social video content.</li>
+          <li><strong>Organic Video Traction:</strong> Public try-on Reels already reach 1.8K–2.2K views—roughly 5–6× the page&apos;s follower count.</li>
+          <li><strong>Community Pop-Up Model:</strong> Collaborations (e.g., Mary Kay® skincare and Soft Glow by Kobe spray tans) create bundled event foot traffic.</li>
+        </ul>
+      </div>
+
+      <div class="box box-plum">
+        <h4>Immediate Growth Bottlenecks [2][3][7]</h4>
+        <ul>
+          <li><strong>Missing Website Link:</strong> Facebook About &amp; Intro fields show no website, preventing shoppers from browsing occasions and hours cleanly outside Facebook.</li>
+          <li><strong>Review Deficit:</strong> Only 2 Facebook reviews ("Not yet rated") leaves EnchanDress below the 20-review trust threshold cited by 47% of consumers.</li>
+          <li><strong>Channel Mismatch for Teens:</strong> Prom and homecoming buyers discover styles on TikTok, Instagram, and YouTube far more than Facebook.</li>
+          <li><strong>Listing Friction:</strong> Minor spelling typos in posts/bio (<em>"occassions"</em>, <em>"Broojwood Ave"</em>) and conflicting Friday hours between flyers and the Facebook Hours tab hurt trust.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAGE 2: PILLAR 1 & PILLAR 2 -->
+    <div class="page-break"></div>
+
+    <!-- PILLAR 1 -->
+    <h2>Pillar 1: Local Search, Google Business Profile &amp; Review Velocity</h2>
+    <p>
+      Before spending a dollar on ads, EnchanDress should capture high-intent local searches (<em>"prom dresses Carlisle PA"</em>, <em>"formal dress shop near me"</em>). BrightLocal reports that <strong>61% of local searches start on Google Search or Maps</strong>, <strong>97% of consumers read online reviews</strong>, and <strong>71% use Google</strong> to evaluate local businesses <span class="cite">[2]</span>. Google ranks local profiles on three factors: <strong>Relevance</strong> (complete categories and services matching the query), <strong>Distance</strong> (proximity to Carlisle/Cumberland County), and <strong>Prominence</strong> (review volume, ratings, and web citations) <span class="cite">[1]</span>.
+    </p>
+
+    <div class="evidence-note avoid-break">
+      <strong>Research Benchmarks Driving This Pillar:</strong> BrightLocal found <strong>47% of consumers will not use a business with fewer than 20 reviews</strong>, <strong>68% require at least 4.0 stars</strong>, <strong>74% look for reviews written within the past 3 months</strong>, <strong>89% expect owners to reply</strong>, and <strong>54% visit a business&apos;s website right after reading a positive review</strong> <span class="cite">[2]</span>.
+    </div>
+
+    <ol class="avoid-break">
+      <li><strong>Fully Complete Google Business Profile (GBP):</strong> Set primary category to <em>Formal Wear Store</em> (or <em>Dress Store</em>), add secondary categories (<em>Women&apos;s Clothing Store</em>, <em>Bridal Shop</em>), link the new EnchanDress website, verify exact NAP (<code>EnchanDress · 50 Brookwood Ave, Carlisle, PA 17015 · (223) 533-6140</code>), and align Tue–Sat hours identically across GBP, Facebook, and printed flyers <span class="cite">[1][7]</span>.</li>
+      <li><strong>Populate GBP Products &amp; Weekly Photos:</strong> Upload 15–20 crisp gown photos inside the purple-floral boutique and list the 6 occasion categories under GBP Services/Products to maximize query <em>Relevance</em> <span class="cite">[1]</span>.</li>
+      <li><strong>Run a 60-Day "25-Review Sprint":</strong> Place a framed QR stand at checkout (<em>"Found your dress? Scan to share a quick review &amp; photo!"</em>) linking directly to the Google review form, and follow up within 24 hours with a single friendly text/email prompt.</li>
+      <li><strong>Reply Personally to Every Review:</strong> Thank customers by name/occasion (avoiding generic copy-paste templates, which turn off 50% of consumers <span class="cite">[2]</span>) to keep review freshness active year-round.</li>
+    </ol>
+
+    <!-- PILLAR 2 -->
+    <h2>Pillar 2: Dual-Audience Social Video Engine (TikTok/IG + Facebook)</h2>
+    <p>
+      EnchanDress serves two distinct decision-makers: <strong>teens/young adults</strong> choosing styles, and <strong>parents, bridesmaids, and gala attendees</strong> checking hours, trust, and budget. Pew Research Center shows U.S. teens heavily favor <strong>YouTube (~90%)</strong>, <strong>TikTok (~63%)</strong>, <strong>Instagram (~61%)</strong>, and <strong>Snapchat (~55–60%)</strong>—with roughly 1 in 5 on TikTok and YouTube "almost constantly"—while Facebook adoption among teens is far lower <span class="cite">[3]</span>. EnchanDress&apos;s Black Friday flyer already includes a TikTok icon <span class="cite">[7]</span>; turning that presence into a consistent weekly video engine requires zero extra inventory.
+    </p>
+
+    <div class="grid-2 avoid-break">
+      <div class="box">
+        <h4>Shoot Once, Publish 3 Places (3×/Week Cadence)</h4>
+        <ul>
+          <li><strong>Format:</strong> 12–25 second vertical videos filmed in natural light in front of the signature purple-floral wall.</li>
+          <li><strong>Cross-Post:</strong> Publish each clip natively to <strong>TikTok</strong>, <strong>Instagram Reels</strong>, and <strong>Facebook Reels</strong> (and YouTube Shorts) with Carlisle location tags.</li>
+          <li><strong>Proven Hook Ideas:</strong> <em>"3 Prom Dresses Under 30 Seconds"</em>, <em>"500+ Dresses in Carlisle—Pick Your Shade"</em>, <em>"Gala Velvet vs. Satin Beaded Back"</em>, and <em>"Saturday Walk-In Rack Tour"</em>.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h4>Social Hygiene &amp; Conversion Fixes</h4>
+        <ul>
+          <li><strong>Fix Bio &amp; Caption Typos:</strong> Update Facebook intro spelling (<code>occasions</code>) and double-check street spelling (<code>50 Brookwood Ave</code>) before publishing <span class="cite">[7]</span>.</li>
+          <li><strong>Add Website &amp; Hours in Every Bio:</strong> Put the website link, address, and Tue–Sat hours in the TikTok, Instagram, and Facebook bios so viewers know immediately where to walk in.</li>
+          <li><strong>Geo-Tag Every Post:</strong> Tag <code>Carlisle, Pennsylvania</code> and use local tags (<code>#CarlislePA</code>, <code>#CentralPAProm</code>, <code>#CumberlandCountyPA</code>) so local algorithms serve clips nearby.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAGE 3: PILLAR 3 & PILLAR 4 -->
+    <div class="page-break"></div>
+
+    <h2>Pillar 3: Hyper-Local Carlisle &amp; Cumberland County Audience Capture</h2>
+    <p>
+      Rather than marketing generically, align inventory spotlights and outreach to the specific schools, universities, and formal calendars within a 20–30 minute drive of Brookwood Avenue <span class="cite">[6]</span>. At the same time, tap into peer referrals: Nielsen&apos;s Global Trust in Advertising research finds <strong>88% of consumers</strong> (83%–92% across study waves) trust recommendations from friends and family above every other form of advertising <span class="cite">[4]</span>.
+    </p>
+
+    <table class="avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 24%;">Local Audience Segment</th>
+          <th style="width: 26%;">Key Institutions [6]</th>
+          <th style="width: 50%;">Actionable Growth Tactic</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>High School Prom, Homecoming &amp; Banquets</strong></td>
+          <td>Carlisle High School (CASD), Cumberland Valley HS (CVSD), neighboring Cumberland County schools</td>
+          <td>Launch a <strong>"No-Duplicate School Dress Registry"</strong> (log dress + school at purchase so two students from the same school don&apos;t buy the same gown—a huge local selling point). Recruit 4–6 student <strong>Prom Ambassadors</strong> who earn a dress credit for verified referrals.</td>
+        </tr>
+        <tr>
+          <td><strong>College Formals &amp; Graduations</strong></td>
+          <td>Dickinson College, Penn State Dickinson Law</td>
+          <td>Run targeted Fall/Spring formalwear reels and offer a <strong>10% Student ID Week</strong> ahead of campus formals, law-school banquets, and spring commencement events.</td>
+        </tr>
+        <tr>
+          <td><strong>Military Balls &amp; Community Galas</strong></td>
+          <td>U.S. Army War College / Carlisle Barracks, regional charity galas</td>
+          <td>Promote floor-length satin, velvet, and modest formal gowns timed to military ball and winter gala seasons; list EnchanDress via <strong>Carlisle Area Chamber of Commerce</strong> and <strong>Visit Cumberland Valley</strong> directories <span class="cite">[6]</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Word-of-Mouth &amp; Bridal Parties</strong></td>
+          <td>Existing shoppers, friends &amp; bridesmaid groups [4]</td>
+          <td>Introduce a <strong>"Bring-a-Friend" Perk</strong> (small accessory/discount when two friends shop together or refer a bridesmaid group) and place a subtle mirror decal inviting shoppers to tag <code>@EnchanDress</code> in the purple floral corner.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PAGE 4: PILLAR 4 & 90-DAY ROADMAP -->
+    <div class="page-break"></div>
+
+    <!-- PILLAR 4 -->
+    <h2>Pillar 4: Local Partnerships, In-Store Capture &amp; Seasonal Cadence</h2>
+    <p>
+      The U.S. Small Business Administration emphasizes connecting <strong>marketing strategy</strong> (how customers discover you) directly to <strong>sales strategy</strong> (how store visits convert and repeat) and measuring ROI so weak channels are dropped <span class="cite">[5]</span>. EnchanDress has already proven local co-marketing works through its Dec 5 collaboration with <strong>Tenley&apos;s Mary Kay®</strong> and <strong>Soft Glow by Kobe Spray Tans</strong> <span class="cite">[7]</span>.
+    </p>
+
+    <div class="grid-2 avoid-break">
+      <div class="box box-plum">
+        <h4>Quarterly "Full Event Glow-Up" Partnerships</h4>
+        <ul>
+          <li><strong>Bundle Complementary Vendors:</strong> Host one Saturday showcase per season pairing EnchanDress gowns with local hair stylists, makeup artists, spray-tan studios, and Carlisle florists (corsages/bouquets).</li>
+          <li><strong>Alterations Referral Loop:</strong> Because buyers often need hemming or strap tailoring, partner with 2–3 trusted local seamstresses—exchange business cards at checkout so both businesses refer steady formalwear traffic.</li>
+          <li><strong>Free Local Advisory Support:</strong> Leverage no-cost retail guidance from Pennsylvania <strong>SBDC</strong> and <strong>SCORE</strong> mentors recommended by the SBA <span class="cite">[5]</span>.</li>
+        </ul>
+      </div>
+
+      <div class="box box-green">
+        <h4>Turn First-Time Visitors Into Repeat Customers</h4>
+        <ul>
+          <li><strong>VIP Drop List (QR at Fitting Room/Checkout):</strong> Collect email or SMS opt-ins for <em>"First Look at New Prom &amp; Homecoming Drops"</em> so September homecoming buyers return in February for prom.</li>
+          <li><strong>Seasonal Merchandising Calendar:</strong> Shift window/reel focus smoothly across <strong>Jan–Apr</strong> (Prom), <strong>May–Jun</strong> (Bridesmaids &amp; Grad), <strong>Aug–Oct</strong> (Homecoming), and <strong>Nov–Dec</strong> (Military Balls &amp; Holiday Galas).</li>
+          <li><strong>Simple Attribution Tally:</strong> Ask every buyer at the register: <em>"How did you find us today?"</em> (Google / TikTok / Instagram / Facebook / Friend / Drive-By) to track real channel ROI <span class="cite">[5]</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>90-Day Execution Roadmap &amp; Bootstrap Budget</h2>
+    <table class="avoid-break">
+      <thead>
+        <tr>
+          <th style="width: 17%;">Phase</th>
+          <th style="width: 48%;">Priority Actions</th>
+          <th style="width: 35%;">Target Milestone / KPI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Days 1–30</strong><br />Foundation</td>
+          <td>Publish website &amp; link it on Facebook; claim &amp; complete Google Business Profile; standardize Tue–Sat hours everywhere; fix post/bio typos; print checkout QR review &amp; VIP sign-up card; start register attribution tally.</td>
+          <td>Website live &amp; linked; GBP 100% complete; 10+ new Google/FB reviews; clean NAP across directories.</td>
+        </tr>
+        <tr>
+          <td><strong>Days 31–60</strong><br />Momentum</td>
+          <td>Launch 3×/week vertical video cadence across TikTok, IG Reels &amp; FB Reels; launch School Dress Registry logbook; formalize 2 local seamstress card-swap partnerships; join Carlisle Chamber / Visit Cumberland Valley listings.</td>
+          <td>25+ total Google reviews (&ge;4.5★); 12+ Reels posted; measurable walk-in attributions from TikTok/Google.</td>
+        </tr>
+        <tr>
+          <td><strong>Days 61–90</strong><br />Scale Peak</td>
+          <td>Recruit 4–6 local high school / Dickinson Prom &amp; Formal Ambassadors; host next "Full Event Glow-Up" vendor Saturday; run optional $150–$300 geo-fenced Reels/Meta boost within 20 miles of Carlisle ahead of peak season.</td>
+          <td>Sustained weekly referral &amp; ambassador walk-ins; 100+ VIP list subscribers; clear top-channel ROI data.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PAGE 5: KEY METRICS & SOURCES -->
+    <div class="page-break"></div>
+
+    <div class="grid-2 avoid-break">
+      <div class="box">
+        <h4>Bootstrap Budget Tiers (Monthly)</h4>
+        <ul>
+          <li><strong>Tier 1 — $0–$75/mo (Organic Core):</strong> Printed QR cards at checkout, free GBP/TikTok/IG/FB Reels, School Registry binder, seamstress referrals, and VIP email/SMS capture.</li>
+          <li><strong>Tier 2 — $150–$300/mo (Peak Season Only):</strong> Geo-targeted Meta (IG/FB) &amp; TikTok local awareness boosts within 20 miles of <code>17015</code> during Jan–Apr (Prom) and Aug–Oct (Homecoming).</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h4>Key Metrics to Track Monthly [1][2][5]</h4>
+        <ul>
+          <li><strong>Google Business Profile:</strong> Direction requests, website clicks, phone calls, and total review count/rating (target: 25+ reviews, &ge;4.5★).</li>
+          <li><strong>Social Reach:</strong> Reels views per week and profile link clicks across TikTok, Instagram, and Facebook.</li>
+          <li><strong>Store Attribution:</strong> Percentage of buyers citing Google, TikTok/IG, Facebook, or Friend Referral at checkout.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Sources &amp; References</h2>
+    <ol class="source-list">
+      <li>
+        <strong>Google Business Profile Help — "Tips to improve your local ranking on Google"</strong> (Google LLC). Used for local search ranking criteria (<em>Relevance</em>, <em>Distance</em>, <em>Prominence</em>), category/profile completeness, and website/review alignment.<br />
+        <span class="source-url">https://support.google.com/business/answer/7091</span>
+      </li>
+      <li>
+        <strong>BrightLocal — "Local Consumer Review Survey"</strong> (BrightLocal). Used for consumer review benchmarks: 97% reading local reviews, 71% using Google, 61% of local searches starting in Google Search/Maps, 47% skipping businesses with &lt;20 reviews, 68% requiring &ge;4.0 stars, 74% looking for reviews within 3 months, 89% expecting owner responses, 50% disliking generic replies, and 54% visiting websites after positive reviews.<br />
+        <span class="source-url">https://www.brightlocal.com/research/local-consumer-review-survey/</span>
+      </li>
+      <li>
+        <strong>Pew Research Center — "Teens, Social Media and Technology"</strong> (Pew Research Center). Used for U.S. teen (ages 13–17) social platform adoption: YouTube (~90%+), TikTok (~63%), Instagram (~61%), Snapchat (~55–60%), "almost constant" usage (~1 in 5 on TikTok/YouTube), and lower teen adoption on legacy platforms like Facebook.<br />
+        <span class="source-url">https://www.pewresearch.org/internet/</span>
+      </li>
+      <li>
+        <strong>Nielsen — "Global Trust in Advertising"</strong> (Nielsen). Used for earned word-of-mouth trust rankings (88% — 83%–92% across waves — trusting recommendations from friends and family above all other forms of advertising).<br />
+        <span class="source-url">https://www.nielsen.com/insights/</span>
+      </li>
+      <li>
+        <strong>U.S. Small Business Administration (SBA) — "Market Research and Competitive Analysis" &amp; "Write Your Business Plan"</strong> (SBA.gov). Used for aligning marketing &amp; sales execution, ROI channel tracking, and leveraging free PA SBDC and SCORE retail mentorship.<br />
+        <span class="source-url">https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis</span><br />
+        <span class="source-url">https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan</span>
+      </li>
+      <li>
+        <strong>Carlisle &amp; Cumberland County Regional Institutions</strong> — Carlisle Area Chamber of Commerce, Visit Cumberland Valley, Carlisle Area School District (Carlisle High School), Dickinson College, and Cumberland County / Carlisle Barracks (U.S. Army War College). Used for local prom, homecoming, collegiate formal, military ball, and business directory outreach targets.<br />
+        <span class="source-url">https://www.carlislechamber.org/</span> · <span class="source-url">https://www.visitcumberlandvalley.com/</span> · <span class="source-url">https://www.carlisleschools.org/</span> · <span class="source-url">https://www.dickinson.edu/</span> · <span class="source-url">https://www.cumberlandcountypa.gov/</span>
+      </li>
+      <li>
+        <strong>Primary Store Audit — EnchanDress Public Facebook Page</strong> (Inspected Dec 1, 2026). Used for verified storefront address (50 Brookwood Ave, Carlisle, PA 17015), phone ((223) 533-6140), email (enchandress626@gmail.com), 500+ dresses inventory, 354 followers, 2 reviews, 1.8K–2.2K Reel views, Tue–Sat hours, Dec 5 pop-up flyer, and bio/post friction points.<br />
+        <span class="source-url">https://www.facebook.com/EnchanDress626/</span>
+      </li>
+    </ol>
+
+    <div class="doc-footer-note">
+      <span>EnchanDress · Customer Growth &amp; Local Marketing Strategy</span>
+      <span>Carlisle, PA · Prototype Consulting Deliverable</span>
+    </div>
+  </body>
+</html>
