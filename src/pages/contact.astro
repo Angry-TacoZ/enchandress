@@ -1,0 +1,473 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { BOUTIQUE, OCCASIONS } from '../data/boutique';
+---
+
+<Layout
+  title="Visit & Contact | EnchanDress"
+  description="Visit EnchanDress at 50 Brookwood Ave, Carlisle, PA 17015, call (223) 533-6140, or send a dress inquiry."
+>
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <span class="kicker-pill kicker-pill-dark">
+        {BOUTIQUE.address.street} · {BOUTIQUE.phone}
+      </span>
+      <h1 class="boutique-heading">VISIT &amp; CONTACT</h1>
+      <p>
+        Stop by during boutique hours, reach us by phone or email, or prepare an event inquiry before your visit.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container contact-grid">
+      <!-- Left Column: Store Info -->
+      <div>
+        <SectionHeading
+          kicker="Storefront Details"
+          title="Find EnchanDress"
+          subtitle="Walk-ins are welcome Tuesday through Saturday—no appointment required for browsing."
+        />
+
+        <div class="card store-card">
+          <div class="store-block">
+            <span class="editorial-label block-label">Phone</span>
+            <a href={BOUTIQUE.phoneHref} class="store-phone">{BOUTIQUE.phone}</a>
+            <p>Call with questions about current styles or group visits.</p>
+          </div>
+
+          <div class="store-block">
+            <span class="editorial-label block-label">Email</span>
+            <a href={BOUTIQUE.emailHref} class="store-email">{BOUTIQUE.email}</a>
+          </div>
+
+          <div class="store-block">
+            <span class="editorial-label block-label">Address</span>
+            <address class="store-address">
+              <strong>{BOUTIQUE.name}</strong><br />
+              {BOUTIQUE.address.street}<br />
+              {BOUTIQUE.address.city}, {BOUTIQUE.address.state} {BOUTIQUE.address.zip}
+            </address>
+          </div>
+
+          <div class="store-block">
+            <span class="editorial-label block-label">Weekly Hours</span>
+            <ul class="hours-list">
+              {BOUTIQUE.hours.map((entry) => (
+                <li>
+                  <span>{entry.day}</span>
+                  <strong>{entry.hours}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="info-note-box">
+            <h3>Social Updates</h3>
+            <p>
+              See recent arrivals and event flyers on{' '}
+              <a href={BOUTIQUE.facebookUrl} target="_blank" rel="noopener noreferrer">
+                Facebook ↗
+              </a>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Prototype Inquiry Form -->
+      <div>
+        <div class="card form-card">
+          <div class="form-head">
+            <span class="kicker-pill kicker-pill-light">Inquiry Form Preview</span>
+            <h2 class="boutique-heading-light form-title">Dress &amp; Visit Inquiry</h2>
+            <p class="form-note">
+              This preview form validates your details in the browser without transmitting data externally. For immediate questions, call <a href={BOUTIQUE.phoneHref}>{BOUTIQUE.phone}</a>.
+            </p>
+          </div>
+
+          <form id="inquiry-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="shopper-name">Your Name <span aria-hidden="true">*</span></label>
+                <input id="shopper-name" name="name" type="text" placeholder="Taylor Morgan" required />
+                <span class="field-error" data-error-for="name"></span>
+              </div>
+
+              <div class="field">
+                <label for="shopper-phone">Phone Number <span aria-hidden="true">*</span></label>
+                <input id="shopper-phone" name="phone" type="tel" placeholder="(717) 555-0188" required />
+                <span class="field-error" data-error-for="phone"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="shopper-email">Email Address <span aria-hidden="true">*</span></label>
+                <input id="shopper-email" name="email" type="email" placeholder="taylor@example.com" required />
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+
+              <div class="field">
+                <label for="event-date">Target Event Date</label>
+                <input id="event-date" name="eventDate" type="text" placeholder="May 2027" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="occasion-type">Occasion <span aria-hidden="true">*</span></label>
+              <select id="occasion-type" name="occasion" required>
+                <option value="">Select occasion...</option>
+                {OCCASIONS.map((item) => (
+                  <option value={item.slug}>{item.name}</option>
+                ))}
+              </select>
+              <span class="field-error" data-error-for="occasion"></span>
+            </div>
+
+            <div class="field">
+              <label for="style-notes">Preferred Colors, Size Range, or Questions</label>
+              <textarea
+                id="style-notes"
+                name="notes"
+                rows="4"
+                placeholder="Looking for emerald or mauve corset styles, planning to visit Saturday around noon..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">Preview Inquiry Summary</button>
+          </form>
+
+          <div id="form-confirmation" class="confirmation-panel" hidden>
+            <span class="kicker-pill kicker-pill-light">Prototype Summary Ready</span>
+            <h3>Inquiry Captured Locally</h3>
+            <p>
+              No backend is connected in this prototype website. Review your entered details below or call <a href={BOUTIQUE.phoneHref}>{BOUTIQUE.phone}</a>:
+            </p>
+            <dl id="summary-list" class="summary-list"></dl>
+            <button type="button" id="reset-form-btn" class="btn btn-outline-dark">
+              Start Another Inquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+  const occasionSelect = document.getElementById('occasion-type') as HTMLSelectElement | null;
+  const confirmation = document.getElementById('form-confirmation') as HTMLElement | null;
+  const summaryList = document.getElementById('summary-list') as HTMLElement | null;
+  const resetBtn = document.getElementById('reset-form-btn') as HTMLButtonElement | null;
+
+  const params = new URLSearchParams(window.location.search);
+  const preselectedOccasion = params.get('occasion');
+  if (preselectedOccasion && occasionSelect) {
+    const matched = Array.from(occasionSelect.options).find(
+      (opt) => opt.value.toLowerCase() === preselectedOccasion.toLowerCase()
+    );
+    if (matched) {
+      occasionSelect.value = matched.value;
+    }
+  }
+
+  function setError(fieldName: string, message: string) {
+    const el = document.querySelector(`[data-error-for="${fieldName}"]`);
+    if (el) el.textContent = message;
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.field-error').forEach((el) => {
+      el.textContent = '';
+    });
+  }
+
+  if (form && confirmation && summaryList) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const eventDate = String(data.get('eventDate') || '').trim();
+      const occasion = String(data.get('occasion') || '').trim();
+      const notes = String(data.get('notes') || '').trim();
+
+      let hasError = false;
+      if (!name) {
+        setError('name', 'Please enter your name.');
+        hasError = true;
+      }
+      if (!phone || phone.replace(/\D/g, '').length < 7) {
+        setError('phone', 'Please enter a valid phone number.');
+        hasError = true;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setError('email', 'Please enter a valid email address.');
+        hasError = true;
+      }
+      if (!occasion) {
+        setError('occasion', 'Please choose an occasion.');
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      const entries: [string, string][] = [
+        ['Name', name],
+        ['Phone', phone],
+        ['Email', email],
+        ['Occasion', occasion],
+        ['Event Date', eventDate || 'Flexible / Not specified'],
+        ['Notes', notes || 'None provided'],
+      ];
+
+      summaryList.innerHTML = '';
+      for (const [label, val] of entries) {
+        const dt = document.createElement('dt');
+        dt.textContent = label;
+        const dd = document.createElement('dd');
+        dd.textContent = val;
+        summaryList.appendChild(dt);
+        summaryList.appendChild(dd);
+      }
+
+      form.hidden = true;
+      confirmation.hidden = false;
+    });
+  }
+
+  if (resetBtn && form && confirmation) {
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      clearErrors();
+      confirmation.hidden = true;
+      form.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .store-card {
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    border-top: 4px solid var(--plum-primary);
+  }
+
+  .block-label {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--forest-green);
+    margin-bottom: 0.3rem;
+  }
+
+  .store-phone {
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--plum-deep);
+    text-decoration: none;
+  }
+
+  .store-email {
+    font-weight: 700;
+    color: var(--plum-primary);
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .store-phone:hover,
+  .store-email:hover {
+    text-decoration: underline;
+  }
+
+  .store-block p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .store-address {
+    font-style: normal;
+    line-height: 1.55;
+  }
+
+  .hours-list {
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+  }
+
+  .hours-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .hours-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .info-note-box a {
+    color: var(--forest-deep);
+    font-weight: 700;
+  }
+
+  .form-card {
+    padding: 1.85rem;
+    border-top: 4px solid var(--forest-green);
+  }
+
+  .form-head {
+    margin-bottom: 1.4rem;
+  }
+
+  .form-title {
+    margin: 0.7rem 0 0.45rem;
+    font-size: 1.65rem;
+  }
+
+  .form-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .form-note a {
+    color: var(--plum-primary);
+    font-weight: 700;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--plum-deep);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.72rem 0.85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--ink-primary);
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--plum-primary);
+    box-shadow: 0 0 0 3px rgba(109, 63, 112, 0.16);
+  }
+
+  .field-error {
+    min-height: 1.05em;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #b91c1c;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+
+  .confirmation-panel {
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--gold-accent);
+    border-radius: var(--radius-md);
+    padding: 1.4rem;
+  }
+
+  .confirmation-panel h3 {
+    margin: 0.65rem 0 0.4rem;
+    font-size: 1.25rem;
+    color: var(--plum-deep);
+  }
+
+  .confirmation-panel p {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .confirmation-panel a {
+    color: var(--plum-primary);
+    font-weight: 700;
+  }
+
+  .summary-list {
+    margin: 0 0 1.2rem;
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    gap: 0.45rem 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .summary-list dt {
+    font-weight: 700;
+    color: var(--plum-deep);
+  }
+
+  .summary-list dd {
+    margin: 0;
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 920px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .form-row-2,
+    .summary-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

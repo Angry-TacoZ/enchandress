@@ -1,0 +1,289 @@
+---
+import { BOUTIQUE, BOUTIQUE_PHOTOS } from '../data/boutique';
+import { withBase, normalizePath } from '../utils/url';
+
+const currentPath = normalizePath(Astro.url.pathname);
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/collections/', label: 'Collections' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-meta">
+        <span class="prototype-badge">Prototype Website</span>
+        <span class="nowrap"><strong>{BOUTIQUE.address.city}, {BOUTIQUE.address.state}</strong> · {BOUTIQUE.address.street}</span>
+        <span class="sep hide-sm">·</span>
+        <span class="hide-sm">{BOUTIQUE.inventoryNote}</span>
+      </div>
+      <a class="utility-phone" href={BOUTIQUE.phoneHref}>
+        Call: <strong>{BOUTIQUE.phone}</strong>
+      </a>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <div class="container nav-inner">
+      <a href={withBase('/')} class="brand-link" aria-label="EnchanDress Home">
+        <img
+          src={withBase(BOUTIQUE_PHOTOS.logo.src)}
+          alt={BOUTIQUE_PHOTOS.logo.alt}
+          width="759"
+          height="354"
+          class="brand-logo"
+        />
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
+        <ul>
+          {navItems.map((item) => {
+            const targetHref = withBase(item.href);
+            const isActive = currentPath === normalizePath(targetHref);
+            return (
+              <li>
+                <a
+                  href={targetHref}
+                  class={isActive ? 'nav-link active' : 'nav-link'}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <a href={withBase('/contact/')} class="btn btn-primary nav-cta">Plan a Visit</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('primary-navigation');
+  if (toggleBtn && nav) {
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 12px rgba(47, 24, 51, 0.08);
+  }
+
+  .utility-bar {
+    background: var(--plum-deep);
+    color: #efe7f2;
+    font-size: 0.82rem;
+    border-bottom: 2px solid var(--gold-accent);
+  }
+
+  .utility-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.44rem 0;
+  }
+
+  .utility-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .prototype-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.58rem;
+    border-radius: 999px;
+    background: var(--gold-bright);
+    color: var(--plum-deep);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .sep {
+    color: var(--gold-bright);
+    font-weight: 700;
+  }
+
+  .utility-phone {
+    text-decoration: none;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .utility-phone:hover {
+    color: var(--gold-bright);
+  }
+
+  .nav-bar {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.55rem 0;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .brand-logo {
+    width: 138px;
+    height: auto;
+  }
+
+  .primary-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .primary-nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    display: inline-block;
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--ink-secondary);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nav-link:hover {
+    background: var(--plum-soft);
+    color: var(--plum-deep);
+  }
+
+  .nav-link.active {
+    background: var(--forest-soft);
+    color: var(--forest-deep);
+    font-weight: 700;
+  }
+
+  .nav-cta {
+    padding: 0.62rem 1.15rem;
+    font-size: 0.92rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--plum-deep);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 860px) {
+    .hide-sm {
+      display: none;
+    }
+
+    .utility-inner {
+      font-size: 0.76rem;
+      gap: 0.5rem;
+    }
+
+    .brand-logo {
+      width: 118px;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+
+    .primary-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.85rem;
+      padding: 1rem 1.25rem 1.25rem;
+      background: #ffffff;
+      border-bottom: 2px solid var(--plum-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .primary-nav.open {
+      display: flex;
+    }
+
+    .primary-nav ul {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .nav-link,
+    .nav-cta {
+      width: 100%;
+    }
+  }
+</style>

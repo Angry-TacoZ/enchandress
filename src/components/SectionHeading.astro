@@ -1,0 +1,74 @@
+---
+interface Props {
+  kicker?: string;
+  title: string;
+  subtitle?: string;
+  variant?: 'light' | 'dark';
+  align?: 'left' | 'center';
+}
+
+const {
+  kicker,
+  title,
+  subtitle,
+  variant = 'light',
+  align = 'left',
+} = Astro.props;
+---
+
+<div class={`section-heading section-heading-${align}`}>
+  {kicker && (
+    <span class={`kicker-pill ${variant === 'dark' ? 'kicker-pill-dark' : 'kicker-pill-light'}`}>
+      {kicker}
+    </span>
+  )}
+  <h2 class={variant === 'dark' ? 'boutique-heading' : 'boutique-heading-light'}>
+    {title}
+  </h2>
+  <div class={`botanical-divider ${align === 'center' ? 'botanical-divider-center' : ''}`}>
+    <span class="botanical-divider-plum"></span>
+    <span class="botanical-divider-leaf"></span>
+    <span class="botanical-divider-green"></span>
+  </div>
+  {subtitle && (
+    <p class={`section-subtitle ${variant === 'dark' ? 'section-subtitle-dark' : ''}`}>
+      {subtitle}
+    </p>
+  )}
+</div>
+
+<style>
+  .section-heading {
+    margin-bottom: 2.25rem;
+  }
+
+  .section-heading-center {
+    text-align: center;
+    margin-inline: auto;
+    max-width: 720px;
+  }
+
+  .section-heading h2 {
+    margin: 0.7rem 0 0;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+  }
+
+  .botanical-divider-center {
+    justify-content: center;
+  }
+
+  .section-subtitle {
+    margin: 0.9rem 0 0;
+    color: var(--ink-secondary);
+    font-size: 1.02rem;
+    max-width: 64ch;
+  }
+
+  .section-heading-center .section-subtitle {
+    margin-inline: auto;
+  }
+
+  .section-subtitle-dark {
+    color: #efe7f2;
+  }
+</style>

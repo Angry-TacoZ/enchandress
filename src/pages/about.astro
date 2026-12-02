@@ -1,0 +1,284 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { BOUTIQUE, BOUTIQUE_PHOTOS } from '../data/boutique';
+import { withBase } from '../utils/url';
+
+const profileRows = [
+  { label: 'Boutique Name', value: `${BOUTIQUE.name} — ${BOUTIQUE.tagline}` },
+  { label: 'Category', value: BOUTIQUE.category },
+  { label: 'Storefront Address', value: BOUTIQUE.address.full },
+  { label: 'Phone', value: BOUTIQUE.phone },
+  { label: 'Email', value: BOUTIQUE.email },
+  { label: 'Selection', value: BOUTIQUE.inventoryNote },
+];
+---
+
+<Layout
+  title="About & Store Hours | EnchanDress"
+  description="About EnchanDress in Carlisle, PA — our formalwear boutique atmosphere, store hours, and contact information at 50 Brookwood Ave."
+>
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <span class="kicker-pill kicker-pill-dark">
+        Carlisle, Pennsylvania · Formalwear Boutique
+      </span>
+      <h1 class="boutique-heading">ABOUT ENCHANDRESS</h1>
+      <p>
+        An independent Carlisle boutique dedicated to helping shoppers find the right gown in an inviting, personal setting.
+      </p>
+    </div>
+  </section>
+
+  <!-- Boutique Story & Interior Showcase -->
+  <section class="section section-white">
+    <div class="container about-grid">
+      <div>
+        <SectionHeading
+          kicker="Our Boutique"
+          title="Personal Dress Shopping in Carlisle"
+          subtitle="Located at 50 Brookwood Ave, EnchanDress brings over 500 brand-new dresses together under one roof."
+        />
+
+        <p class="body-copy">
+          Shopping for prom, homecoming, a wedding party, or a formal gala should feel exciting rather than rushed. Inside our purple-floral boutique, guests can browse racks of satin, velvet, and beaded silhouettes at their own pace without waiting weeks for online orders.
+        </p>
+        <p class="body-copy">
+          From vibrant jewel tones to timeless black and soft pastels, we stock all-new formalwear across six core event categories so Central Pennsylvania shoppers can see fabric, sparkle, and fit firsthand.
+        </p>
+
+        <div class="values-grid">
+          <div class="card value-card">
+            <h3 class="editorial-label">500+ New Dresses</h3>
+            <p>All-new gowns ready to try on across diverse colors and cuts.</p>
+          </div>
+          <div class="card value-card">
+            <h3 class="editorial-label">Inviting Try-On Space</h3>
+            <p>Botanical purple-floral decor and relaxed, supportive fitting atmosphere.</p>
+          </div>
+          <div class="card value-card">
+            <h3 class="editorial-label">Local Community Roots</h3>
+            <p>Proud Carlisle small business collaborating with local beauty and event partners.</p>
+          </div>
+          <div class="card value-card">
+            <h3 class="editorial-label">Walk-In Friendly</h3>
+            <p>Open Tuesday through Saturday with evening hours on Fridays.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-stack">
+        <figure class="photo-card">
+          <img
+            src={withBase(BOUTIQUE_PHOTOS.emerald.src)}
+            alt={BOUTIQUE_PHOTOS.emerald.alt}
+            width="399"
+            height="676"
+            class="portrait-img"
+          />
+          <figcaption>
+            <span>{BOUTIQUE_PHOTOS.emerald.label}</span>
+            <span class="tag-plate">Floral Wall</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <img
+            src={withBase(BOUTIQUE_PHOTOS.red.src)}
+            alt={BOUTIQUE_PHOTOS.red.alt}
+            width="607"
+            height="666"
+            class="portrait-img-short"
+          />
+          <figcaption>
+            <span>{BOUTIQUE_PHOTOS.red.label}</span>
+            <span class="tag-plate">New Arrivals</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Profile & Hours -->
+  <section class="section section-subtle">
+    <div class="container">
+      <SectionHeading
+        kicker="Store Information"
+        title="Boutique Details & Weekly Hours"
+        subtitle="Verify current seasonal hours or pop-up event schedules on Facebook before making a special trip."
+      />
+
+      <div class="tables-grid">
+        <div class="card table-card">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th colspan="2">Boutique Profile</th>
+              </tr>
+            </thead>
+            <tbody>
+              {profileRows.map((row) => (
+                <tr>
+                  <th>{row.label}</th>
+                  <td>{row.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card table-card">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th colspan="2">Weekly Hours (per Facebook Listing)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BOUTIQUE.hours.map((entry) => (
+                <tr>
+                  <th>{entry.day}</th>
+                  <td>{entry.hours}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-note-box events-note">
+        <h3>Local Pop-Ups &amp; Seasonal Events</h3>
+        <p>
+          EnchanDress regularly teams up with neighboring Carlisle small businesses for weekend pop-up events, holiday gifting specials, and seasonal dress promotions. Check{' '}
+          <a href={BOUTIQUE.facebookUrl} target="_blank" rel="noopener noreferrer">EnchanDress on Facebook ↗</a>{' '}
+          for the latest announcements, or{' '}
+          <a href={withBase('/contact/')}>send us an inquiry</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .body-copy {
+    margin: 0 0 1.1rem;
+    color: var(--ink-secondary);
+    font-size: 1rem;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .value-card {
+    padding: 1.15rem;
+    border-top: 4px solid var(--plum-primary);
+  }
+
+  .value-card:nth-child(even) {
+    border-top-color: var(--forest-green);
+  }
+
+  .value-card h3 {
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+    color: var(--plum-deep);
+  }
+
+  .value-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .gallery-stack {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .portrait-img,
+  .portrait-img-short {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .tables-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .table-card {
+    overflow-x: auto;
+  }
+
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.94rem;
+  }
+
+  .info-table thead th {
+    background: var(--plum-deep);
+    color: #ffffff;
+    padding: 0.95rem 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+
+  .info-table tbody th,
+  .info-table tbody td {
+    padding: 0.82rem 1.2rem;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+  }
+
+  .info-table tbody th {
+    width: 40%;
+    color: var(--plum-deep);
+    background: #faf7fc;
+    font-weight: 700;
+  }
+
+  .info-table tbody tr:last-child th,
+  .info-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .events-note a {
+    color: var(--forest-deep);
+    font-weight: 700;
+  }
+
+  @media (max-width: 920px) {
+    .about-grid,
+    .tables-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .values-grid,
+    .gallery-stack {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

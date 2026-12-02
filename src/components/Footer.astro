@@ -1,0 +1,195 @@
+---
+import { BOUTIQUE, BOUTIQUE_PHOTOS } from '../data/boutique';
+import { withBase } from '../utils/url';
+---
+
+<footer class="site-footer">
+  <div class="footer-prototype-bar">
+    <div class="container footer-prototype-inner">
+      <span class="footer-proto-pill">Prototype Website</span>
+      <span>Preview site for {BOUTIQUE.name} — inquiry form validates in-browser only and is not connected to live store systems.</span>
+    </div>
+  </div>
+
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-frame">
+        <img
+          src={withBase(BOUTIQUE_PHOTOS.logo.src)}
+          alt={BOUTIQUE_PHOTOS.logo.alt}
+          width="759"
+          height="354"
+          class="footer-logo"
+        />
+      </div>
+      <p class="footer-desc">
+        Carlisle, Pennsylvania formalwear boutique offering over 500 all-new gowns for prom, homecoming, bridesmaids, galas, and milestone events.
+      </p>
+      <a href={BOUTIQUE.facebookUrl} target="_blank" rel="noopener noreferrer" class="fb-link">
+        Follow EnchanDress on Facebook ↗
+      </a>
+    </div>
+
+    <div>
+      <h3 class="editorial-label">Navigation</h3>
+      <ul class="footer-links">
+        <li><a href={withBase('/')}>Home</a></li>
+        <li><a href={withBase('/collections/')}>Dress Collections</a></li>
+        <li><a href={withBase('/about/')}>About &amp; Store Hours</a></li>
+        <li><a href={withBase('/contact/')}>Visit &amp; Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="editorial-label">Boutique &amp; Hours</h3>
+      <ul class="footer-contact">
+        <li><strong>{BOUTIQUE.name} — {BOUTIQUE.tagline}</strong></li>
+        <li>{BOUTIQUE.address.street}</li>
+        <li>{BOUTIQUE.address.city}, {BOUTIQUE.address.state} {BOUTIQUE.address.zip}</li>
+        <li><a href={BOUTIQUE.phoneHref}>{BOUTIQUE.phone}</a></li>
+        <li><a href={BOUTIQUE.emailHref}>{BOUTIQUE.email}</a></li>
+        <li class="hours-note">Tue–Thu 1–6:30 PM · Fri 1–7:30 PM · Sat 10 AM–5 PM</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© {new Date().getFullYear()} {BOUTIQUE.name} · Prototype preview.</span>
+      <span>Hours &amp; inventory per public Facebook listing.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--plum-deep);
+    color: #efe7f2;
+    border-top: 4px solid var(--gold-accent);
+    margin-top: auto;
+  }
+
+  .footer-prototype-bar {
+    background: #3d2142;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 0.65rem 0;
+    font-size: 0.86rem;
+    color: #f4ecf7;
+  }
+
+  .footer-prototype-inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .footer-proto-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    background: var(--gold-bright);
+    color: var(--plum-deep);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr 1.15fr;
+    gap: 2.5rem;
+    padding: 3.5rem 0 2.75rem;
+  }
+
+  .footer-logo-frame {
+    display: inline-block;
+    background: #ffffff;
+    padding: 0.55rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid rgba(232, 201, 122, 0.55);
+  }
+
+  .footer-logo {
+    width: 175px;
+    height: auto;
+  }
+
+  .footer-desc {
+    margin: 1rem 0 0.85rem;
+    color: #dfd2e4;
+    font-size: 0.94rem;
+    max-width: 44ch;
+  }
+
+  .fb-link {
+    color: var(--gold-bright);
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  .fb-link:hover {
+    text-decoration: underline;
+  }
+
+  .site-footer h3 {
+    margin: 0 0 1rem;
+    font-size: 0.88rem;
+    color: var(--gold-bright);
+  }
+
+  .footer-links,
+  .footer-contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.94rem;
+  }
+
+  .footer-links a,
+  .footer-contact a {
+    color: #efe7f2;
+    text-decoration: none;
+  }
+
+  .footer-links a:hover,
+  .footer-contact a:hover {
+    color: var(--gold-bright);
+    text-decoration: underline;
+  }
+
+  .hours-note {
+    margin-top: 0.3rem;
+    font-size: 0.86rem;
+    color: #d6c6dc;
+  }
+
+  .footer-bottom {
+    background: #211024;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 0;
+    font-size: 0.84rem;
+    color: #c9b7cf;
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

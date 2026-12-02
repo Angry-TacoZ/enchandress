@@ -1,0 +1,457 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { BOUTIQUE, BOUTIQUE_PHOTOS, OCCASIONS } from '../data/boutique';
+import { withBase } from '../utils/url';
+
+const galleryPhotos = [
+  BOUTIQUE_PHOTOS.mauve,
+  BOUTIQUE_PHOTOS.black,
+  BOUTIQUE_PHOTOS.red,
+  BOUTIQUE_PHOTOS.emerald,
+];
+---
+
+<Layout
+  title="EnchanDress | Formalwear Boutique in Carlisle, PA"
+  description="EnchanDress — Elegant Apparel at 50 Brookwood Ave, Carlisle, PA. Over 500 brand-new dresses for Prom, Homecoming, Bridesmaids, Gala, Banquet, and Party."
+>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="kicker-pill kicker-pill-dark">
+          {BOUTIQUE.address.city}, {BOUTIQUE.address.state} · {BOUTIQUE.address.street}
+        </span>
+
+        <h1 class="boutique-heading hero-title">
+          <span class="hero-enchan">Enchan</span><span class="script-accent hero-dress">Dress</span>
+        </h1>
+        <p class="hero-subbrand editorial-label">{BOUTIQUE.tagline}</p>
+
+        <p class="hero-lead">
+          A formalwear boutique in Carlisle featuring over 500 all-new gowns for prom, homecoming, bridesmaids, galas, and milestone celebrations—ready to browse and try on in person.
+        </p>
+
+        <div class="hero-actions">
+          <a href={withBase('/collections/')} class="btn btn-primary">Explore Collections</a>
+          <a href={withBase('/contact/')} class="btn btn-outline-light">Plan Your Visit</a>
+        </div>
+
+        <div class="hero-info-strip">
+          <div>
+            <span class="editorial-label strip-label">Walk-In Hours</span>
+            <p>Tue–Thu 1–6:30 PM · Fri 1–7:30 PM · Sat 10 AM–5 PM</p>
+          </div>
+          <div>
+            <span class="editorial-label strip-label">Call Boutique</span>
+            <p><a href={BOUTIQUE.phoneHref}>{BOUTIQUE.phone}</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <figure class="photo-card hero-photo-card">
+          <img
+            src={withBase(BOUTIQUE_PHOTOS.mauve.src)}
+            alt={BOUTIQUE_PHOTOS.mauve.alt}
+            width="616"
+            height="664"
+            class="hero-photo"
+          />
+          <figcaption>
+            <span>{BOUTIQUE_PHOTOS.mauve.label}</span>
+            <span class="tag-plate">In-Store Selection</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Highlights -->
+  <section class="spec-strip">
+    <div class="container spec-grid">
+      <div class="card spec-card">
+        <span class="spec-eyebrow editorial-label">Inventory</span>
+        <strong class="spec-value">500+ New Dresses</strong>
+        <span class="spec-detail">All-new formal &amp; party silhouettes</span>
+      </div>
+      <div class="card spec-card">
+        <span class="spec-eyebrow editorial-label">Occasions</span>
+        <strong class="spec-value">6 Event Categories</strong>
+        <span class="spec-detail">Prom, Homecoming, Bridesmaids &amp; more</span>
+      </div>
+      <div class="card spec-card">
+        <span class="spec-eyebrow editorial-label">Location</span>
+        <strong class="spec-value">50 Brookwood Ave</strong>
+        <span class="spec-detail">Carlisle, PA 17015</span>
+      </div>
+      <div class="card spec-card">
+        <span class="spec-eyebrow editorial-label">Hours</span>
+        <strong class="spec-value">Tuesday – Saturday</strong>
+        <span class="spec-detail">Closed Sunday &amp; Monday</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by Occasion -->
+  <section class="section section-white">
+    <div class="container">
+      <SectionHeading
+        kicker="Shop by Event"
+        title="Dresses for Every Occasion"
+        subtitle="Select your upcoming event to inquire about styles, sizes, and seasonal availability before visiting."
+      />
+
+      <div class="occasion-grid">
+        {OCCASIONS.map((item) => (
+          <article class="card card-hover occasion-card">
+            <span class="editorial-label occasion-kicker">{item.name}</span>
+            <h3 class="boutique-heading-light occasion-tagline">{item.tagline}</h3>
+            <p class="occasion-desc">{item.description}</p>
+            <a
+              href={withBase(`/contact/?occasion=${encodeURIComponent(item.slug)}`)}
+              class="occasion-link"
+            >
+              Inquire About {item.name} →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- In-Store Gown Preview -->
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="gallery-header">
+        <SectionHeading
+          kicker="Inside the Boutique"
+          title="Featured In-Store Gowns"
+          subtitle="A glimpse of recent evening, satin, velvet, and beaded styles photographed inside our Carlisle boutique."
+        />
+        <a href={withBase('/collections/')} class="btn btn-plum">View All Collections</a>
+      </div>
+
+      <div class="gallery-grid">
+        {galleryPhotos.map((photo) => (
+          <figure class="photo-card gallery-card">
+            <img
+              src={withBase(photo.src)}
+              alt={photo.alt}
+              class="gallery-photo"
+            />
+            <figcaption>
+              <span>{photo.label}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA Band -->
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <div>
+        <span class="kicker-pill kicker-pill-dark">Visit Us in Carlisle</span>
+        <h2 class="boutique-heading cta-band-title">Ready to Try On Your Favorite Styles?</h2>
+        <p>
+          Stop by {BOUTIQUE.address.full} Tuesday through Saturday or send us your event date and preferred colors ahead of time.
+        </p>
+      </div>
+      <div class="cta-band-buttons">
+        <a href={withBase('/contact/')} class="btn btn-primary">Send an Inquiry</a>
+        <a href={BOUTIQUE.phoneHref} class="btn btn-outline-light">Call {BOUTIQUE.phone}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 14% 20%, rgba(45, 100, 67, 0.36), transparent 44%),
+      radial-gradient(circle at 86% 78%, rgba(197, 155, 67, 0.16), transparent 38%),
+      linear-gradient(135deg, var(--plum-deep) 0%, #4d2851 56%, var(--plum-primary) 100%);
+    color: #ffffff;
+    padding: 3.75rem 0 4.5rem;
+    border-bottom: 5px solid var(--gold-accent);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero-title {
+    margin: 0.85rem 0 0.2rem;
+    font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+    line-height: 1.04;
+  }
+
+  .hero-enchan {
+    color: #f8effa;
+  }
+
+  .hero-dress {
+    font-size: 1.24em;
+    color: #b7e1c4;
+    margin-left: 0.04em;
+    font-weight: 400;
+  }
+
+  .hero-subbrand {
+    margin: 0 0 1.2rem;
+    font-size: 0.92rem;
+    letter-spacing: 0.24em;
+    color: var(--gold-bright);
+  }
+
+  .hero-lead {
+    margin: 0 0 1.65rem;
+    font-size: 1.07rem;
+    color: #efe7f2;
+    max-width: 55ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .hero-info-strip {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 1rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: rgba(29, 13, 33, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .strip-label {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--gold-bright);
+    margin-bottom: 0.2rem;
+  }
+
+  .hero-info-strip p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #f3ebf6;
+  }
+
+  .hero-info-strip a {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .hero-info-strip a:hover {
+    text-decoration: underline;
+  }
+
+  .hero-photo-card {
+    max-width: 440px;
+    margin-inline: auto;
+    border-color: rgba(232, 201, 122, 0.42);
+  }
+
+  .hero-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* Spec Strip */
+  .spec-strip {
+    margin-top: -2rem;
+    position: relative;
+    z-index: 5;
+    padding-bottom: 2.5rem;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .spec-card {
+    padding: 1.2rem 1.25rem;
+    border-top: 4px solid var(--plum-primary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .spec-card:nth-child(even) {
+    border-top-color: var(--forest-green);
+  }
+
+  .spec-eyebrow {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .spec-value {
+    font-size: 1.18rem;
+    color: var(--plum-deep);
+    line-height: 1.22;
+  }
+
+  .spec-detail {
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+  }
+
+  /* Occasion Grid */
+  .occasion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .occasion-card {
+    padding: 1.5rem;
+    border-top: 4px solid var(--plum-primary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .occasion-card:nth-child(even) {
+    border-top-color: var(--forest-green);
+  }
+
+  .occasion-kicker {
+    font-size: 0.76rem;
+    color: var(--forest-green);
+  }
+
+  .occasion-tagline {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .occasion-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+    flex: 1;
+  }
+
+  .occasion-link {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--plum-primary);
+    text-decoration: none;
+  }
+
+  .occasion-link:hover {
+    color: var(--forest-deep);
+    text-decoration: underline;
+  }
+
+  /* Gallery */
+  .gallery-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+
+  .gallery-header :global(.section-heading) {
+    margin-bottom: 0;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.15rem;
+  }
+
+  .gallery-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .gallery-card figcaption {
+    font-weight: 600;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* CTA Band */
+  .cta-band {
+    background: linear-gradient(125deg, var(--plum-deep) 0%, #4b264e 62%, var(--forest-deep) 100%);
+    color: #ffffff;
+    padding: 3.5rem 0;
+  }
+
+  .cta-band-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .cta-band-title {
+    margin: 0.65rem 0 0.5rem;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+  }
+
+  .cta-band p {
+    margin: 0;
+    color: #efe7f2;
+    max-width: 56ch;
+  }
+
+  .cta-band-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .spec-strip {
+      margin-top: 1.5rem;
+    }
+
+    .spec-grid,
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .occasion-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .spec-grid,
+    .occasion-grid,
+    .gallery-grid,
+    .hero-info-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

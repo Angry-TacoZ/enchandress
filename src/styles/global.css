@@ -1,0 +1,341 @@
+:root {
+  --bg-page: #faf8fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3edf6;
+  --plum-deep: #2f1833;
+  --plum-primary: #6d3f70;
+  --plum-mid: #855288;
+  --plum-soft: #f3eaf5;
+  --forest-deep: #1e462e;
+  --forest-green: #2d6443;
+  --forest-soft: #eaf3ed;
+  --gold-accent: #c59b43;
+  --gold-bright: #e8c97a;
+  --ink-primary: #241928;
+  --ink-secondary: #534658;
+  --ink-muted: #6f6274;
+  --border-light: #e4dce9;
+  --border-strong: #cbbdd3;
+  --shadow-sm: 0 2px 10px rgba(47, 24, 51, 0.06);
+  --shadow-md: 0 12px 30px rgba(47, 24, 51, 0.1);
+  --shadow-lg: 0 20px 48px rgba(47, 24, 51, 0.16);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --container-max: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(var(--container-max), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+/* Botanical Editorial Headings */
+.boutique-heading {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.14;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(24, 9, 28, 0.45);
+}
+
+.boutique-heading-light {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.18;
+  color: var(--plum-deep);
+}
+
+.script-accent {
+  font-family: 'Great Vibes', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.editorial-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+/* Section scaffolding */
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-white {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section-subtle {
+  background: var(--bg-page);
+}
+
+/* Dark Plum & Forest Page Banner */
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 24%, rgba(45, 100, 67, 0.34), transparent 44%),
+    radial-gradient(circle at 14% 75%, rgba(197, 155, 67, 0.14), transparent 36%),
+    linear-gradient(135deg, var(--plum-deep) 0%, #4b264e 58%, var(--plum-primary) 100%);
+  color: #ffffff;
+  padding: 4rem 0 3.75rem;
+  border-bottom: 4px solid var(--gold-accent);
+}
+
+.page-banner-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.page-banner h1 {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+}
+
+.page-banner p {
+  margin: 0;
+  font-size: 1.07rem;
+  color: #efe7f2;
+  max-width: 62ch;
+}
+
+/* Kicker Pills & Badges */
+.kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.kicker-pill-dark {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #faf6fc;
+}
+
+.kicker-pill-light {
+  background: var(--forest-soft);
+  border: 1px solid rgba(45, 100, 67, 0.25);
+  color: var(--forest-deep);
+}
+
+.tag-plate {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: #f9f5fb;
+  border: 1px solid var(--border-strong);
+  color: var(--plum-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Botanical Divider */
+.botanical-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.botanical-divider-plum {
+  width: 64px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--plum-primary), var(--forest-green));
+}
+
+.botanical-divider-leaf {
+  width: 10px;
+  height: 10px;
+  border-radius: 0 70% 0 70%;
+  background: var(--gold-accent);
+  transform: rotate(-15deg);
+}
+
+.botanical-divider-green {
+  width: 34px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--forest-green);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.45rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--forest-green);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(30, 70, 46, 0.26);
+}
+
+.btn-primary:hover {
+  background: var(--forest-deep);
+}
+
+.btn-plum {
+  background: var(--plum-primary);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(109, 63, 112, 0.24);
+}
+
+.btn-plum:hover {
+  background: var(--plum-deep);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+}
+
+.btn-outline-dark {
+  background: #ffffff;
+  color: var(--plum-deep);
+  border-color: var(--border-strong);
+}
+
+.btn-outline-dark:hover {
+  border-color: var(--plum-primary);
+  background: var(--plum-soft);
+}
+
+/* Cards */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: #bca3c6;
+}
+
+/* Photo frames */
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-light);
+  background: var(--plum-deep);
+  box-shadow: var(--shadow-lg);
+  margin: 0;
+}
+
+.photo-card figcaption {
+  padding: 0.85rem 1.1rem;
+  background: var(--plum-deep);
+  color: #efe7f2;
+  font-size: 0.88rem;
+  border-top: 2px solid var(--gold-accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Notice box */
+.info-note-box {
+  background: #faf7fc;
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--forest-green);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+}
+
+.info-note-box h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  color: var(--plum-deep);
+}
+
+.info-note-box p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  .page-banner {
+    padding: 3rem 0 2.75rem;
+  }
+}
